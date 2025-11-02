@@ -1,0 +1,86 @@
+CREATE TABLE Departamentos(Codigo int PRIMARY KEY, Nombre varchar(100) not NULL, Presupuesto int);
+CREATE Table Empleados(DNI varchar(8) PRIMARY Key, Nombre varchar(100) Not NULL, Apellidos varchar(255) not NULL, Departamento int, FOREIGN key(Departamento) REFERENCES Departamentos(codigo));
+
+INSERT INTO Departamentos (codigo, nombre, presupuesto) VALUES
+(61, 'Calidad' , 30000),
+(14, 'Investigación', 70000),
+(77, 'Informática', 100000),
+(37, 'Marketing', 50000);
+
+INSERT Into Empleados(dni, nombre, apellidos, departamento) VALUES
+(11111111, 'Sara', 'López', 61),
+(22222222, 'Guillermo', 'Pérez', 14),
+(22222223, 'Anastasio', 'Pereira', 14),
+(33333333, 'Antonio', 'López', 77),
+(44444444, 'Ruperto', 'López', 77),
+(44444445, 'Mariano', 'Perroni', 37);
+
+SELECT Apellidos FROM Empleados;
+
+SELECT DISTINCT Apellidos FROM Empleados;
+
+SELECT * FROM Empleados WHERE Apellidos= 'López';
+
+SELECT * FROM Empleados WHERE Apellidos IN ('López', 'Pérez');
+
+SELECT * FROM Empleados WHERE departamento = 14;
+
+SELECT * FROM Empleados WHERE departamento IN (37,77);
+
+DELETE FROM Empleados;
+
+SELECT * FROM Empleados WHERE Apellidos LIKE 'P%';
+
+SELECT SUM(Presupuesto) AS presupuesto_total FROM Departamentos;
+
+SELECT Departamento, count(*) AS Num_Empleados From Empleados GROUP BY Departamento;
+
+SELECT E.DNI, 
+E.Nombre AS Nombre_Empleados, 
+E.Apellidos, 
+D.Codigo AS Codigo_Departamento, 
+D.Nombre AS Nombre_Departamento, 
+D.Presupuesto FROM Empleados E, 
+Departamentos D WHERE E.Departamento = D.Codigo;
+
+SELECT e.Nombre, e.Apellidos FROM Empleados e JOIN Departamentos d ON e.Departamento = d.Codigo WHERE d.Presupuesto > 60000
+
+SELECT *
+FROM Departamentos
+WHERE Presupuesto > (SELECT AVG(Presupuesto) FROM Departamentos);
+
+SELECT d.Nombre
+FROM Departamentos d
+JOIN Empleados e ON d.Codigo = e.Departamento
+GROUP BY d.Codigo, d.Nombre
+HAVING COUNT(*) > 2;
+
+INSERT INTO Departamentos (Codigo, Nombre, Presupuesto) VALUES 
+(27, 'Desarrollo' , 70000);
+
+INSERT INTO Empleados (dni, nombre, apellidos, departamento) VALUES
+(55555555, 'Jacobo', 'Escobar', 27);
+
+UPDATE Departamentos 
+Set Presupuesto = Presupuesto * 0.9;
+SELECT * FROm Departamentos;
+
+UPDATE Empleados
+SET Departamento = (SELECT Codigo FROM Departamentos WHERE Nombre = 'Informática')
+WHERE Departamento = (SELECT Codigo FROM Departamentos WHERE Nombre = 'Investigación');
+
+SELECT * From Empleados;
+
+DELETE FROM Empleados
+WHERE DEPARTAMENTO = (SELECT Codigo FROM Departamentos Where Nombre = 'Informática');
+
+SELECT * From Empleados;
+
+DELETE FROM Empleados
+WHERE Departamento IN (SELECT Codigo FROM Departamentos WHERE Presupuesto > 60000);
+
+SELECT * From Empleados;
+
+DELETE FROM Empleados;
+
+SELECT * From Empleados;
